@@ -1,0 +1,159 @@
+/* Lounge home screen: Glass, Lines wallpaper, Field layout. 1920×1080, D-pad only.
+   For the TV's Chromium 76: no flex gap, aspect-ratio, :has(), inset, clamp() or nesting.
+   Motion is transform and opacity. Backdrop blur is used on the dock, the chips and the All apps panel. */
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+.stage {
+  position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  font-family: "SamsungOne", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+  color: var(--fg); background: #0b0b0d; cursor: none;
+  -webkit-user-select: none; user-select: none;
+}
+
+/* Text and controls follow the light curve: light set above half brightness, dark set below. */
+.theme-light {
+  --fg: #1c1c1e; --fg2: rgba(28, 28, 30, .62);
+  --tile-bg: #ffffff; --tile-fg: #0f0f0f;
+  --glass: rgba(255, 255, 255, .42); --glass-hi: rgba(255, 255, 255, .85);
+  --chip: rgba(255, 255, 255, .58); --chip-hi: rgba(255, 255, 255, .9);
+  --focus-bg: #ffffff; --focus-fg: #000000; --shadow: rgba(30, 30, 50, .26);
+  --dim: rgba(236, 236, 240, .3);
+}
+.theme-dark {
+  --fg: #f5f5f7; --fg2: rgba(245, 245, 247, .62);
+  --tile-bg: #000000; --tile-fg: #ffffff;
+  --glass: rgba(26, 26, 34, .46); --glass-hi: rgba(255, 255, 255, .14);
+  --chip: rgba(52, 52, 64, .58); --chip-hi: rgba(255, 255, 255, .14);
+  --focus-bg: #f5f5f7; --focus-fg: #000000; --shadow: rgba(0, 0, 0, .6);
+  --dim: rgba(0, 0, 0, .3);
+}
+
+/* ---------- Wallpaper ---------- */
+
+.lines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.ln-bg, .ln-lanes { transition: fill 1.2s ease; }
+
+.home { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transition: opacity .25s ease; }
+
+/* ---------- Clock: sits in the art's open left field, clear of every lane ---------- */
+
+.clock { position: absolute; left: 112px; top: 280px; }
+.clock-greet { font-size: 32px; font-weight: 600; letter-spacing: -.01em; color: var(--fg2); }
+.clock-time { font-size: 184px; font-weight: 250; line-height: .96; letter-spacing: -.04em; margin: 4px 0 10px -8px; }
+.clock-date { font-size: 34px; font-weight: 500; letter-spacing: -.01em; color: var(--fg2); }
+
+/* ---------- Chips: inputs and Samsung shortcuts, left-aligned with the dock ---------- */
+
+.chips { position: absolute; left: 148px; top: 628px; display: flex; }
+.chip:last-child { margin-right: 0; }
+.chip {
+  display: flex; align-items: center; height: 72px; padding: 0 30px 0 26px; margin-right: 18px; border-radius: 36px;
+  background: var(--chip); color: var(--fg); box-shadow: inset 0 1px 0 var(--chip-hi);
+  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  font-size: 26px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+  transition: transform .22s cubic-bezier(.2, .9, .25, 1), background-color .2s ease, color .2s ease, box-shadow .22s ease;
+}
+.chip svg { height: 32px; width: auto; margin-right: 14px; display: block; }
+.chip em { font-style: normal; font-weight: 500; color: var(--fg2); margin-left: 12px; }
+.chip.is-focused { background: var(--focus-bg); color: var(--focus-fg); transform: scale(1.08); box-shadow: 0 18px 36px var(--shadow); }
+.chip.is-focused em { color: rgba(0, 0, 0, .55); }
+.knob circle { fill: currentColor; }
+
+/* ---------- Dock and tiles (tvOS grammar: lift, shadow, sheen, label on focus) ---------- */
+
+.dock {
+  position: absolute; left: 148px; top: 737px; display: flex; padding: 40px 44px 76px; border-radius: 52px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(36px) saturate(170%); backdrop-filter: blur(36px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 60px rgba(20, 20, 40, .10);
+}
+.tile { position: relative; flex: none; margin-right: 44px; }
+.tile:last-child { margin-right: 0; }
+.tile-face, .tile-shadow { width: 272px; height: 163px; border-radius: 22px; }
+.tile-face {
+  position: relative; overflow: hidden; color: var(--tile-fg); background: var(--tile-bg);
+  transition: transform .22s cubic-bezier(.2, .9, .25, 1);
+}
+.tile-shadow {
+  position: absolute; left: 0; top: 0; box-shadow: 0 30px 46px var(--shadow); opacity: 0;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.2, .9, .25, 1);
+}
+.tile-sheen {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .22s ease;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .08) 32%, rgba(255, 255, 255, 0) 52%);
+}
+.tile-label {
+  position: absolute; left: -40px; right: -40px; top: 100%; margin-top: 22px; text-align: center;
+  font-size: 24px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; color: var(--fg);
+  opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease;
+}
+.tile.is-focused { z-index: 2; }
+.tile.is-focused .tile-face, .tile.is-focused .tile-shadow { transform: translateY(-8px) scale(1.1); }
+.tile.is-focused .tile-shadow, .tile.is-focused .tile-sheen { opacity: 1; }
+.tile.is-focused .tile-label { opacity: 1; transform: translateY(0); }
+
+.art { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+.art svg { display: block; height: auto; overflow: visible; }
+.art svg text { font-family: inherit; }
+/* Every tile shares the theme's background (white by day, black by night); text in the marks follows it. */
+.art .ink { fill: var(--tile-fg); }
+
+/* ---------- All apps: a glass panel over the art ---------- */
+
+/* No opacity on .all itself: a faded ancestor would cut the panel's backdrop blur off from the art. */
+.all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; visibility: hidden; transition: visibility 0s .25s; }
+.all-on .all { visibility: visible; transition: none; }
+.all-on .home { opacity: 0; }
+.all-panel {
+  position: absolute; left: 96px; top: 72px; right: 96px; bottom: 72px; box-sizing: border-box; padding: 56px 72px;
+  border-radius: 56px; background: var(--glass);
+  -webkit-backdrop-filter: blur(40px) saturate(170%); backdrop-filter: blur(40px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 30px 80px rgba(20, 20, 40, .16);
+  opacity: 0; transform: scale(.98); transition: opacity .25s ease, transform .3s cubic-bezier(.2, .9, .25, 1);
+}
+.all-on .all-panel { opacity: 1; transform: none; }
+.all-title { font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 40px; }
+.all-window { position: relative; height: 708px; overflow: hidden; margin: 0 -24px; padding: 0 24px; }
+.all-grid { padding-top: 16px; transition: transform .3s cubic-bezier(.2, .9, .25, 1); }
+.all-row { display: flex; height: 236px; }
+.all-app { width: 224px; margin-right: 40px; display: flex; flex-direction: column; align-items: center; }
+.all-app:last-child { margin-right: 0; }
+.all-icon {
+  width: 200px; height: 120px; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: var(--tile-bg); color: var(--tile-fg);
+  transition: transform .22s cubic-bezier(.2, .9, .25, 1), box-shadow .22s ease;
+}
+.all-icon img { width: 100%; height: 100%; object-fit: contain; }
+.all-letter { font-size: 60px; font-weight: 700; color: var(--fg2); }
+.all-name {
+  width: 224px; margin-top: 20px; text-align: center; font-size: 24px; font-weight: 600; color: var(--fg2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.all-app.is-focused .all-icon { transform: translateY(-6px) scale(1.1); box-shadow: 0 24px 40px var(--shadow); }
+.all-app.is-focused .all-name { color: var(--fg); }
+.all-empty { font-size: 28px; color: var(--fg2); }
+
+/* ---------- Opening an app, and short messages ---------- */
+
+.launch {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 10; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.launch.on { opacity: 1; }
+.launch-face { width: 272px; height: 163px; border-radius: 22px; transform: scale(1); box-shadow: 0 40px 80px var(--shadow); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.launch.on .launch-face { transform: scale(2.2); }
+
+.toast {
+  position: absolute; left: 50%; top: 72px; z-index: 11; padding: 18px 34px; border-radius: 40px;
+  background: var(--focus-bg); color: var(--focus-fg); box-shadow: 0 18px 40px var(--shadow);
+  font-size: 26px; font-weight: 600; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -16px); transition: opacity .2s ease, transform .25s ease;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Console input: the TV window shows through a transparent page ---------- */
+
+html.tv-on, html.tv-on body, html.tv-on .stage { background: transparent; }
+html.tv-on .stage > * { visibility: hidden; }

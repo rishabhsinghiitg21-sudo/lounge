@@ -1,0 +1,12 @@
+.tv-token
+tools/.tv-token
+tools/.cert-pass
+build/
+logs/
+.DS_Store
+# third-party wallpaper pictures (fine on his own TV, never published)
+sandbox/img/
+# private working notes (home network, habits); they stay on this Mac
+STATUS.md
+PRODUCT.md
+docs/BRIEF.md

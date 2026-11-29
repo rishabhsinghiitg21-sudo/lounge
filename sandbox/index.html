@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lounge options</title>
+  <link rel="stylesheet" href="lounge.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage" class="stage theme-light"></div>
+  </div>
+
+  <div id="bar" role="toolbar" aria-label="Sandbox controls">
+    <div class="bar-group" id="dirs">
+      <button type="button" data-dir="glass"><kbd>1</kbd>Glass</button>
+      <button type="button" data-dir="shelf"><kbd>2</kbd>Top Shelf</button>
+      <button type="button" data-dir="sky"><kbd>3</kbd>Sky</button>
+    </div>
+    <div class="bar-group" id="walls">
+      <button type="button" data-wall="field">Colour</button>
+      <button type="button" data-wall="hills">Hills</button>
+      <button type="button" data-wall="mecha">Mecha</button>
+      <button type="button" data-wall="lines">Lines</button>
+    </div>
+    <div class="bar-group" id="layouts">
+      <button type="button" data-layout="field"><kbd>L</kbd>Field</button>
+      <button type="button" data-layout="band">Band</button>
+      <button type="button" data-layout="rail">Rail</button>
+    </div>
+    <div class="bar-group" id="times">
+      <button type="button" data-time="now">Now</button>
+      <button type="button" data-time="450">7:30</button>
+      <button type="button" data-time="840">14:00</button>
+      <button type="button" data-time="1050">17:30</button>
+      <button type="button" data-time="1260">21:00</button>
+      <button type="button" data-time="0">0:00</button>
+      <input id="scrub" type="range" min="0" max="1439" step="5" aria-label="Preview time of day">
+      <output id="scrub-out">--:--</output>
+    </div>
+    <p class="bar-note">Arrows move · Enter opens · Esc back · <kbd>W</kbd> wallpaper · <kbd>T</kbd> day/night</p>
+  </div>
+
+  <script src="tizen-mock.js"></script>
+  <script src="lines-art.js"></script>
+  <script src="lounge.js"></script>
+</body>
+</html>

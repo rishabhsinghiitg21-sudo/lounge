@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lines trace check</title>
+<style>
+  body { margin: 0; background: #888; }
+  .box { position: relative; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .box img, .box svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .box svg { mix-blend-mode: difference; }
+</style></head>
+<body>
+<!-- The original photo with the vector drawn in difference mode on top: anything not black is a mismatch. -->
+<div class="box" id="b"><img src="img/lines-day.jpg" alt=""></div>
+<script src="lines-art.js"></script>
+<script>
+  var A = window.LINES_ART;
+  document.getElementById('b').insertAdjacentHTML('beforeend',
+    '<svg viewBox="0 0 ' + A.w + ' ' + A.h + '" preserveAspectRatio="none"><rect width="' + A.w + '" height="' + A.h + '" fill="#dcdcdc"/>' +
+    '<g transform="translate(0,' + A.h + ') scale(1,-1)"><path d="' + A.dark + '" fill="#262626"/><path d="' + A.red + '" fill="#e0262a"/></g></svg>');
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('b').style.transform = 'scale(' + s + ')';
+</script>
+</body></html>

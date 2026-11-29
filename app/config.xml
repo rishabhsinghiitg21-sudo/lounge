@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://lounge.local/home" version="0.1.0" viewmodes="maximized">
+  <!-- Keep this application id stable: settings and any later Home or autorun setup point at it. -->
+  <tizen:application id="LoungeHom1.Lounge" package="LoungeHom1" required_version="3.0"/>
+  <tizen:profile name="tv-samsung"/>
+  <name>Lounge</name>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+
+  <!-- Public privileges only: list and open apps, read remote keys, switch HDMI input. -->
+  <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+  <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+
+  <!-- Testing only: lets the app and its helper report to the Mac's log listener. -->
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <access origin="*" subdomains="true"/>
+
+  <!-- Helper that watches app activity, to bring Lounge back when another app closes. -->
+  <tizen:service id="LoungeHom1.LoungeSvc" auto-restart="true" on-boot="false">
+    <tizen:content src="service/service.js"/>
+    <tizen:name>LoungeSvc</tizen:name>
+    <tizen:icon src="icon.png"/>
+    <tizen:description>Brings Lounge back when an app closes</tizen:description>
+    <tizen:category name="http://tizen.org/category/service"/>
+  </tizen:service>
+
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+  <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"/>
+  <!-- Ask the TV to suspend Lounge instead of closing it when another app opens, so it comes back fast. -->
+  <tizen:metadata key="http://samsung.com/tv/metadata/multitasking.support" value="true"/>
+</widget>
